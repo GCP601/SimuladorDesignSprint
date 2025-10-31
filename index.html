@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Design Sprint</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #ff7e5f;
+            --light-color: #f5f7fa;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+        
+        .problem-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .problem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .problem-title {
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        .problem-description {
+            background-color: var(--light-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-accent:hover {
+            background-color: #ff9a7f;
+        }
+        
+        .sprint-phases {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .phase {
+            flex: 1;
+            text-align: center;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .phase:hover {
+            background-color: var(--light-color);
+        }
+        
+        .phase.active {
+            background-color: var(--light-color);
+            border-bottom: 3px solid var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .phase-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            line-height: 30px;
+            margin-right: 8px;
+        }
+        
+        .phase-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            min-height: 400px;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tool-card {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            transition: transform 0.3s;
+            border: 1px solid #e1e5eb;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .tool-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .personas-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            margin-top: 30px;
+        }
+        
+        .persona-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .test-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .test-card {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border: 1px solid #e1e5eb;
+        }
+        
+        @media (max-width: 768px) {
+            .sprint-phases {
+                flex-direction: column;
+            }
+            
+            .tools-grid, .test-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .persona-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simulador Design Sprint</h1>
+            <p class="subtitle">Navegue pelas fases do Design Thinking e resolva problemas reais</p>
+        </header>
+        
+        <section class="problem-section">
+            <div class="problem-header">
+                <div class="problem-title">Problema Selecionado:</div>
+                <button class="btn btn-accent" id="change-problem">Trocar problema</button>
+            </div>
+            <div class="problem-description">
+                Uma loja online está enfrentando 70% de abandono de carrinho de compras. Os usuários adicionam produtos mas não finalizam a compra.
+            </div>
+        </section>
+        
+        <section class="sprint-phases">
+            <div class="phase active" data-phase="understand">
+                <span class="phase-number">1</span> Entender
+            </div>
+            <div class="phase" data-phase="define">
+                <span class="phase-number">2</span> Definir
+            </div>
+            <div class="phase" data-phase="ideate">
+                <span class="phase-number">3</span> Idear
+            </div>
+            <div class="phase" data-phase="prototype">
+                <span class="phase-number">4</span> Prototipar
+            </div>
+            <div class="phase" data-phase="test">
+                <span class="phase-number">5</span> Testar
+            </div>
+        </section>
+        
+        <!-- Fase 1: Entender -->
+        <section id="understand" class="phase-content">
+            <h2>1. Entender</h2>
+            <p>Compreenda profundamente o problema e o contexto do usuário.</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-title">Mapa de Empatia</div>
+                    <p>Entenda as necessidades, dores, pensamentos e sentimentos dos usuários.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-title">Pesquisa de Campo</div>
+                    <p>Observe e entreviste usuários em seu ambiente natural.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-title">Análise de Dados</div>
+                    <p>Analise métricas e dados existentes sobre o problema.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Fase 2: Definir -->
+        <section id="define" class="phase-content hidden">
+            <h2>2. Definir</h2>
+            <p>Sintetize as descobertas e defina o foco do projeto.</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-title">Personas</div>
+                    <p>Crie representações fictícias dos usuários-alvo baseadas em dados reais.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-title">Mapa de Jornada</div>
+                    <p>Visualize a experiência completa do usuário com o produto/serviço.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-title">Declaração do Problema</div>
+                    <p>Formule claramente o problema a ser resolvido.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Fase 3: Idear -->
+        <section id="ideate" class="phase-content hidden">
+            <h2>3. Idear</h2>
+            <p>Gere múltiplas soluções criativas para o problema definido.</p>
+            
+            <h3>Ferramentas Disponíveis:</h3>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-title">Brainstorming</div>
+                    <p>Gere ideias sem julgamento em um ambiente colaborativo.</p>
+                    <button class="btn" style="margin-top: 10px;">Usar Ferramenta</button>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-title">Crazy 8's</div>
+                    <p>Desenvolva 8 ideias em 8 minutos para estimular a criatividade.</p>
+                    <button class="btn" style="margin-top: 10px;">Usar Ferramenta</button>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-title">Matriz Impacto x Esforço</div>
+                    <p>Priorize as melhores ideias com base no impacto e esforço necessários.</p>
+                    <button class="btn" style="margin-top: 10px;">Usar Ferramenta</button>
+                </div>
+            </div>
+            
+            <div class="personas-section">
+                <h3>Personas</h3>
+                <div class="persona-form">
+                    <div class="form-group">
+                        <label for="persona-name">Nome da Persona</label>
+                        <input type="text" id="persona-name" placeholder="Ex: Maria Silva">
+                    </div>
+                    <div class="form-group">
+                        <label for="persona-age">Idade</label>
+                        <input type="text" id="persona-age" placeholder="Ex: 32 anos">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="persona-objectives">Objetivos</label>
+                        <textarea id="persona-objectives" placeholder="Quais são os principais objetivos desta persona?"></textarea>
+                    </div>
+                </div>
+                <button class="btn" style="margin-top: 10px;">Salvar Persona</button>
+            </div>
+        </section>
+        
+        <!-- Fase 4: Prototipar -->
+        <section id="prototype" class="phase-content hidden">
+            <h2>4. Prototipar</h2>
+            <p>Crie representações tangíveis das soluções para testar com usuários.</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-title">Protótipo de Baixa Fidelidade</div>
+                    <p>Esboços rápidos e wireframes para testar conceitos básicos.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-title">Protótipo de Alta Fidelidade</div>
+                    <p>Representações mais realistas da solução final.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-title">Protótipo Interativo</div>
+                    <p>Simulações clicáveis da experiência do usuário.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Fase 5: Testar -->
+        <section id="test" class="phase-content hidden">
+            <h2>5. Testar</h2>
+            <p>Valide as soluções com usuários reais e colete feedback.</p>
+            
+            <h3>Ferramentas Disponíveis:</h3>
+            <div class="test-section">
+                <div class="test-card">
+                    <div class="tool-title">Roteiro de Teste</div>
+                    <p>Planeje a validação com usuários de forma estruturada.</p>
+                </div>
+                <div class="test-card">
+                    <div class="tool-title">Canvas de Feedback</div>
+                    <p>Organize os aprendizados de forma visual e clara.</p>
+                </div>
+                <div class="test-card">
+                    <div class="tool-title">Próximos Passos</div>
+                    <p>Defina as ações futuras baseadas nos resultados dos testes.</p>
+                </div>
+            </div>
+            
+            <div class="personas-section">
+                <h3>Personas</h3>
+                <div class="persona-form">
+                    <div class="form-group">
+                        <label for="test-persona-name">Nome da Persona</label>
+                        <input type="text" id="test-persona-name" placeholder="Ex: Maria Silva">
+                    </div>
+                    <div class="form-group">
+                        <label for="test-persona-age">Idade</label>
+                        <input type="text" id="test-persona-age" placeholder="Ex: 32 anos">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="test-persona-objectives">Objetivos</label>
+                        <textarea id="test-persona-objectives" placeholder="Quais são os principais objetivos desta persona?"></textarea>
+                    </div>
+                </div>
+                <button class="btn" style="margin-top: 10px;">Salvar Persona</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navegação entre fases
+            const phases = document.querySelectorAll('.phase');
+            const phaseContents = document.querySelectorAll('.phase-content');
+            
+            phases.forEach(phase => {
+                phase.addEventListener('click', function() {
+                    const phaseId = this.getAttribute('data-phase');
+                    
+                    // Atualiza a fase ativa
+                    phases.forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostra o conteúdo da fase selecionada
+                    phaseContents.forEach(content => {
+                        content.classList.add('hidden');
+                        if (content.id === phaseId) {
+                            content.classList.remove('hidden');
+                        }
+                    });
+                });
+            });
+            
+            // Botão para trocar problema
+            const changeProblemBtn = document.getElementById('change-problem');
+            const problemDescription = document.querySelector('.problem-description');
+            
+            const problems = [
+                "Uma loja online está enfrentando 70% de abandono de carrinho de compras. Os usuários adicionam produtos mas não finalizam a compra.",
+                "Um aplicativo de delivery tem baixa retenção de usuários após o primeiro pedido. Apenas 20% dos usuários retornam após 30 dias.",
+                "Um site de notícias tem alta taxa de rejeição (75%) na página inicial. Os usuários não encontram o conteúdo que procuram.",
+                "Um aplicativo de fitness tem baixa adesão aos programas de treino. 60% dos usuários param de usar o app após duas semanas."
+            ];
+            
+            let currentProblemIndex = 0;
+            
+            changeProblemBtn.addEventListener('click', function() {
+                currentProblemIndex = (currentProblemIndex + 1) % problems.length;
+                problemDescription.textContent = problems[currentProblemIndex];
+            });
+        });
+    </script>
+</body>
+</html>
